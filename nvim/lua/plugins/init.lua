@@ -20,6 +20,7 @@ return {
 	{
 		"windwp/nvim-ts-autotag",
 		lazy = false,
+		opts = {},
 	},
 	{
 		"mbbill/undotree",
