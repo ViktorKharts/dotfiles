@@ -34,3 +34,7 @@ keymap("n", "n", "nzz")
 keymap("n", "N", "Nzz")
 
 keymap("n", "<leader><S-l>", "<cmd>Lazy<cr>", { desc = "Plugin Manager" })
+
+keymap("x", "<C-k>", function()
+	require("config.pi").ask()
+end, { desc = "Ask pi about selection" })
