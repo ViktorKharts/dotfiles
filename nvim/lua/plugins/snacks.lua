@@ -5,7 +5,7 @@ return {
 		lazy = false,
 		opts = {
 			picker = { enabled = true },
-			bigfile = { enabled = true, notfiy = true },
+			bigfile = { enabled = true, notify = true },
 			indent = { enabled = false },
 			notifier = { enabled = true, timeout = 3000 },
 			statuscolumn = { enabled = true },
@@ -42,13 +42,6 @@ return {
 				desc = "Find Files",
 			},
 			-- find
-			{
-				"<leader>fb",
-				function()
-					Snacks.picker.buffers()
-				end,
-				desc = "Buffers",
-			},
 			{
 				"<leader>fc",
 				function()
@@ -122,13 +115,6 @@ return {
 					Snacks.picker.autocmds()
 				end,
 				desc = "Autocmds",
-			},
-			{
-				"<leader>sc",
-				function()
-					Snacks.picker.command_history()
-				end,
-				desc = "Command History",
 			},
 			{
 				"<leader>sC",
@@ -235,7 +221,7 @@ return {
 					Snacks.picker.lsp_references()
 				end,
 				nowait = true,
-				desc = "peferences",
+				desc = "References",
 			},
 			{
 				"<leader>gI",
@@ -258,12 +244,12 @@ return {
 				end,
 				desc = "LSP Symbols",
 			},
-      {
-       "<leader>nh",
-       function ()
-          Snacks.notifier.show_history() 
-       end
-      }
+			{
+				"<leader>nh",
+				function()
+					Snacks.notifier.show_history()
+				end,
+			},
 		},
 	},
 }

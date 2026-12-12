@@ -2,10 +2,10 @@
 -- 1. important
 vim.o.clipboard = "unnamedplus"
 
--- 2. movning around, searching and paterns
+-- 2. moving around, searching and patterns
 vim.o.incsearch = true
 vim.o.ignorecase = true
-vim.o.smartcase = true -- override 'ignorecase' if uppercase characters provided in shearch
+vim.o.smartcase = true -- override 'ignorecase' if uppercase characters provided in search
 
 -- 4. displaying text
 vim.o.scr = 20

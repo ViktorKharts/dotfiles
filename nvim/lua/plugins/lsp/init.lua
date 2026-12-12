@@ -20,8 +20,6 @@ return {
 			{ "j-hui/fidget.nvim", config = true },
 			{ "smjonas/inc-rename.nvim", config = true, opts = { input_buffer_type = "dressing" } },
 
-			"folke/lazydev.nvim",
-
 			{ "mason-org/mason.nvim", version = "^1.0.0" },
 			{ "mason-org/mason-lspconfig.nvim", version = "^1.0.0" },
 
