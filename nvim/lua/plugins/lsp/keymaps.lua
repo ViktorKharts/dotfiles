@@ -13,8 +13,8 @@ function M.on_attach(client, buffer)
 	self:map("[w", M.diagnostic_goto(false, "WARNING"), { desc = "Prev Warning" })
 
 	self:map("<leader>ca", vim.lsp.buf.code_action, { desc = "Code Action", mode = { "n", "v" }, has = "codeAction" })
-	self:map("<leader>cr", vim.lsp.buf.rename, { expr = true, desc = "Smart Rename", has = "rename" })
-	self:map("<leader>cn", M.rename, { expr = true, desc = "Rename", has = "rename" })
+	self:map("<leader>cr", vim.lsp.buf.rename, { desc = "Rename", has = "rename" })
+	self:map("<leader>cn", M.inc_rename, { expr = true, desc = "Incremental Rename", has = "rename" })
 
 	self:map("<leader>cs", function()
 		Snacks.picker.lsp_symbols()
@@ -46,12 +46,8 @@ function M:map(lhs, rhs, opts)
 	)
 end
 
-function M.rename()
-	if pcall(require, "inc_rename") then
-		return ":IncRename " .. vim.fn.expand("<cword>")
-	else
-		vim.lsp.buf.rename()
-	end
+function M.inc_rename()
+	return ":IncRename " .. vim.fn.expand("<cword>")
 end
 
 function M.diagnostic_goto(next, severity)
