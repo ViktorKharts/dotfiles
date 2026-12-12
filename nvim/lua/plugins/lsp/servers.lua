@@ -27,9 +27,7 @@ local servers = {
 			},
 		},
 	},
-	ts_ls = {
-		disable_formatting = false,
-	},
+	ts_ls = {},
 	dockerls = {},
 	gopls = {
 		settings = {
@@ -72,19 +70,11 @@ function M.setup(_)
 
 	---@diagnostic disable-next-line: missing-fields
 	require("mason-lspconfig").setup({ ensure_installed = vim.tbl_keys(servers) })
-	require("mason-lspconfig").setup_handlers({
-		function(server)
-			local opts = servers[server] or {}
-			opts.capabilities = lsp_capabilities()
-			require("lspconfig")[server].setup(opts)
-		end,
-		["rust_analyzer"] = function(server)
-			local rt = require("rust-tools")
-			local opts = servers[server] or {}
-			opts.capabilities = lsp_capabilities()
-			rt.setup({ server = opts })
-		end,
-	})
+	vim.lsp.config("*", { capabilities = lsp_capabilities() })
+	for name, opts in pairs(servers) do
+		vim.lsp.config(name, opts)
+	end
+	vim.lsp.enable(vim.tbl_keys(servers))
 end
 
 return M
