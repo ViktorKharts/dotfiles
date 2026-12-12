@@ -1,3 +1,16 @@
+local ensure_installed = {
+	"stylua",
+	"isort",
+	"black",
+	"prettierd",
+	"prettier",
+	"goimports",
+	"markdownlint",
+	"sql-formatter",
+	"eslint_d",
+	"htmlhint",
+}
+
 return {
 	{
 		"neovim/nvim-lspconfig",
@@ -24,19 +37,16 @@ return {
 		version = "^1.0.0",
 		cmd = "Mason",
 		keys = { { "<leader><S-m>", "<cmd>Mason<cr>", desc = "Mason" } },
-		ensure_installed = {
-			"stylua",
-			"ruff",
-		},
-		config = function(plugin)
+		config = function()
 			require("mason").setup()
 			local mr = require("mason-registry")
-			for _, tool in ipairs(plugin.ensure_installed) do
-				if not mr.is_installed(tool) then
-					local p = mr.get_package(tool)
-					p:install()
+			mr.refresh(function()
+				for _, tool in ipairs(ensure_installed) do
+					if mr.has_package(tool) and not mr.is_installed(tool) then
+						mr.get_package(tool):install()
+					end
 				end
-			end
+			end)
 		end,
 	},
 	{
@@ -54,7 +64,7 @@ return {
 				markdown = { "markdownlint", "prettier", stop_after_first = true },
 				json = { "prettier" },
 				yaml = { "prettier" },
-				sql = { "sql-formatter" },
+				sql = { "sql_formatter" },
 			},
 			default_format_opts = {
 				lsp_format = "fallback",
@@ -85,9 +95,8 @@ return {
 				typescript = { "eslint_d" },
 				javascript = { "eslint_d" },
 				htmlangular = { "eslint_d" },
-				html = { "htmlhint " },
+				html = { "htmlhint" },
 				markdown = { "markdownlint" },
-				jsx = { "ast_grep " },
 			}
 		end,
 	},
