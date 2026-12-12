@@ -24,7 +24,6 @@ require("lazy").setup("plugins", {
 		colorscheme = {
 			"tokyonight",
 			"gruvbox",
-			"gruvbox-material",
 		},
 	},
 	checker = {

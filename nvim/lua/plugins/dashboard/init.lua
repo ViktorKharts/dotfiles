@@ -12,7 +12,7 @@ return {
       dashboard.button("r", " " .. " Recent files", ":lua Snacks.picker.recent() <CR>"),
       dashboard.button("g", " " .. " Find text", ":lua Snacks.picker.grep() <CR>"),
       dashboard.button("c", " " .. " Config", ":e $MYVIMRC <CR>"),
-      dashboard.button("l", "鈴" .. " Lazy", ":Lazy<CR>"),
+      dashboard.button("l", "󰒲" .. " Lazy", ":Lazy<CR>"),
       dashboard.button("q", " " .. " Quit", ":qa<CR>"),
     }
 
