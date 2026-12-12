@@ -16,8 +16,12 @@ function M.on_attach(client, buffer)
 	self:map("<leader>cr", vim.lsp.buf.rename, { expr = true, desc = "Smart Rename", has = "rename" })
 	self:map("<leader>cn", M.rename, { expr = true, desc = "Rename", has = "rename" })
 
-	self:map("<leader>cs", require("telescope.builtin").lsp_document_symbols, { desc = "Document Symbols" })
-	self:map("<leader>cS", require("telescope.builtin").lsp_dynamic_workspace_symbols, { desc = "Workspace Symbols" })
+	self:map("<leader>cs", function()
+		Snacks.picker.lsp_symbols()
+	end, { desc = "Document Symbols" })
+	self:map("<leader>cS", function()
+		Snacks.picker.lsp_workspace_symbols()
+	end, { desc = "Workspace Symbols" })
 end
 
 function M.new(client, buffer)
