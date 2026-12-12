@@ -26,6 +26,7 @@ return {
 	{
 		"ruifm/gitlinker.nvim",
 		event = "BufReadPre",
+		dependencies = { "nvim-lua/plenary.nvim" },
 		opts = {
 			mappings = "<leader>gl",
 		},
