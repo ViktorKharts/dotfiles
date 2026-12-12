@@ -1,6 +1,5 @@
 -- :options
 -- 1. important
-vim.o.compatible = false
 vim.o.clipboard = "unnamedplus"
 
 -- 2. movning around, searching and paterns
@@ -15,7 +14,6 @@ vim.o.sidescrolloff = 8
 vim.o.sms = true
 vim.o.number = true
 vim.o.relativenumber = true
-vim.o.lz = true
 
 -- 5. syntax, highlighting and spelling
 vim.o.cursorcolumn = false -- highlight a column the cursor is on
@@ -34,11 +32,9 @@ vim.o.ruler = true
 -- 12. editing text
 vim.o.completeopt = "menuone,noselect"
 vim.o.undofile = true
-vim.o.undodir = vim.fn.expand("~/.vim/undodir")
 
 -- 13. tabs and indenting
 vim.o.tabstop = 2 -- num of spaces for a tab
-vim.o.vartabstop = "2,2,2,2" -- vartabstop
 vim.o.sw = 2 -- shiftwidth
 vim.o.expandtab = true
 vim.o.smartindent = true -- better indentation

@@ -24,10 +24,10 @@ keymap("x", "K", ":move '<-2<CR>gv-gv")
 keymap("x", "J", ":move '>+1<CR>gv-gv")
 
 -- Resize windows
-keymap("n", "<Left>", "<cmd>vertical resize +1<CR>")
-keymap("n", "<Right>", "<cmd>vertical resize -1<CR>")
-keymap("n", "<Up>", "<cmd>resize -1<CR>")
-keymap("n", "<Down>", "<cmd>resize +1<CR>")
+keymap("n", "<Left>", "<cmd>vertical resize -1<CR>")
+keymap("n", "<Right>", "<cmd>vertical resize +1<CR>")
+keymap("n", "<Up>", "<cmd>resize +1<CR>")
+keymap("n", "<Down>", "<cmd>resize -1<CR>")
 
 -- Center search results
 keymap("n", "n", "nzz")
