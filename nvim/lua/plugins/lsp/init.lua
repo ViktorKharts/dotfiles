@@ -26,7 +26,6 @@ return {
 			{ "mason-org/mason-lspconfig.nvim", version = "^1.0.0" },
 
 			"hrsh7th/cmp-nvim-lsp",
-			"hrsh7th/cmp-nvim-lsp-signature-help",
 		},
 		config = function(plugin)
 			require("plugins.lsp.servers").setup(plugin)
