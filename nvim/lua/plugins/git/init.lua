@@ -5,7 +5,7 @@ return {
 		config = function()
 			local keymap = vim.keymap.set
 
-			keymap("n", "<C-g>tg", "<cmd>GitGutterToggle<cr>", { desc = "Toggle Gitgutter" })
+			keymap("n", "<leader>gg", "<cmd>GitGutterToggle<cr>", { desc = "Toggle Gitgutter" })
 		end,
 	},
 	{
@@ -17,17 +17,18 @@ return {
 			virtual_text_column = 1,
 		},
 		keys = {
-			{ "<C-g>tb", "<cmd>GitBlameToggle<cr>", desc = "Toggle GitBlame" },
-			{ "<C-g>c", "<cmd>GitBlameCopyCommitURL<cr>", desc = "Copy Commit URL" },
-			{ "<C-g>f", "<cmd>GitBlameCopyFileURL<cr>", desc = "Copy File URL" },
-			{ "<C-g>s", "<cmd>GitBlameCopySHA<cr>", desc = "Copy Commit SHA" },
+			{ "<leader>gb", "<cmd>GitBlameToggle<cr>", desc = "Toggle GitBlame" },
+			{ "<leader>gu", "<cmd>GitBlameCopyCommitURL<cr>", desc = "Copy Commit URL" },
+			{ "<leader>gf", "<cmd>GitBlameCopyFileURL<cr>", desc = "Copy File URL" },
+			{ "<leader>gS", "<cmd>GitBlameCopySHA<cr>", desc = "Copy Commit SHA" },
 		},
 	},
 	{
 		"ruifm/gitlinker.nvim",
 		event = "BufReadPre",
+		dependencies = { "nvim-lua/plenary.nvim" },
 		opts = {
-			mappings = "<C-g>l",
+			mappings = "<leader>gl",
 		},
 	},
 }

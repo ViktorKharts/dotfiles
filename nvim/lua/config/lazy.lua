@@ -1,6 +1,6 @@
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
 	vim.fn.system({
 		"git",
 		"clone",
@@ -18,14 +18,12 @@ vim.g.maplocalleader = " "
 require("lazy").setup("plugins", {
 	defaults = {
 		lazy = true,
-		version = nil,
 	},
 	install = {
 		missing = true,
 		colorscheme = {
 			"tokyonight",
 			"gruvbox",
-			"gruvbox-material",
 		},
 	},
 	checker = {
@@ -36,8 +34,7 @@ require("lazy").setup("plugins", {
 			disabled_plugins = {
 				"gzip",
 				"matchit",
-				"matchparen",
-				"netrwPlugin",
+					"netrwPlugin",
 				"tarPlugin",
 				"tohtml",
 				"zipPlugin",

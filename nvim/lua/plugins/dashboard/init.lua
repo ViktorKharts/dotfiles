@@ -7,12 +7,12 @@ return {
     dashboard.section.header.val = require("plugins.dashboard.logo")
 
     dashboard.section.buttons.val = {
-      dashboard.button("f", " " .. " Find file", ":Telescope find_files <CR>"),
+      dashboard.button("f", " " .. " Find file", ":lua Snacks.picker.files() <CR>"),
       dashboard.button("n", " " .. " New file", ":ene <BAR> startinsert <CR>"),
-      dashboard.button("r", " " .. " Recent files", ":Telescope oldfiles <CR>"),
-      dashboard.button("g", " " .. " Find text", ":Telescope live_grep <CR>"),
+      dashboard.button("r", " " .. " Recent files", ":lua Snacks.picker.recent() <CR>"),
+      dashboard.button("g", " " .. " Find text", ":lua Snacks.picker.grep() <CR>"),
       dashboard.button("c", " " .. " Config", ":e $MYVIMRC <CR>"),
-      dashboard.button("l", "鈴" .. " Lazy", ":Lazy<CR>"),
+      dashboard.button("l", "󰒲" .. " Lazy", ":Lazy<CR>"),
       dashboard.button("q", " " .. " Quit", ":qa<CR>"),
     }
 
@@ -42,7 +42,6 @@ return {
         local stats = require("lazy").stats()
         local ms = (math.floor(stats.startuptime * 100 + 0.5) / 100)
 
-        -- local now = os.date "%d-%m-%Y %H:%M:%S"
         local version = "   v" .. vim.version().major .. "." .. vim.version().minor .. "." .. vim.version().patch
         local fortune = require "alpha.fortune"
         local quote = table.concat(fortune(), "\n")
