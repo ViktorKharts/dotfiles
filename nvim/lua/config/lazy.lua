@@ -22,7 +22,7 @@ require("lazy").setup("plugins", {
 	install = {
 		missing = true,
 		colorscheme = {
-			"tokyonight",
+			"themeflat",
 			"gruvbox",
 		},
 	},

@@ -64,3 +64,5 @@ vim.g.gitgutter_signs = 1
 
 -- gitblame
 vim.g.gitblame_delay = 0
+
+vim.cmd.colorscheme("themeflat")
