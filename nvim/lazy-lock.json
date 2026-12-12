@@ -37,6 +37,5 @@
   "tokyonight.nvim": { "branch": "main", "commit": "057ef5d260c1931f1dffd0f052c685dcd14100a3" },
   "undotree": { "branch": "master", "commit": "b951b87b46c34356d44aa71886aecf9dd7f5788a" },
   "vim-gitgutter": { "branch": "main", "commit": "a5ae0a5a18e266f8a62b3e256208afcbb20fe5b5" },
-  "vscode-angular-snippets": { "branch": "main", "commit": "1551fe19c3d8a915b5978c0f143279021fa66e84" },
-  "which-key.nvim": { "branch": "main", "commit": "370ec46f710e058c9c1646273e6b225acf47cbed" }
+  "vscode-angular-snippets": { "branch": "main", "commit": "1551fe19c3d8a915b5978c0f143279021fa66e84" }
 }

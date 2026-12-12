@@ -2,6 +2,9 @@ return {
   {
     "stevearc/oil.nvim",
     event = "VeryLazy",
+    keys = {
+      { "<leader>-", "<cmd>Oil<CR>", desc = "Open file tree" },
+    },
     opts = {
       default_file_explorer = true,
       natural_order = false,

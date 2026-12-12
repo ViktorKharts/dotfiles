@@ -32,3 +32,5 @@ keymap("n", "<Down>", "<cmd>resize +1<CR>")
 -- Center search results
 keymap("n", "n", "nzz")
 keymap("n", "N", "Nzz")
+
+keymap("n", "<leader><S-l>", "<cmd>Lazy<cr>", { desc = "Plugin Manager" })
