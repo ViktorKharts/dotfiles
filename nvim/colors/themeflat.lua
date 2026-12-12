@@ -33,7 +33,7 @@ local c = {
 	git_del = "#9a353d",
 	git_change = "#948b60",
 	search_border = "#457dff",
-	cursor = "#f28500",
+	cursor = "#ff0000",
 }
 
 local groups = {
