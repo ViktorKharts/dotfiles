@@ -6,7 +6,6 @@ return {
 			require("styler").setup({
 				colorscheme = "themeflat",
 				themes = {
-					markdown = { colorscheme = "gruvbox" },
 					help = { colorscheme = "gruvbox" },
 					go = { colorscheme = "gruvbox" },
 				},
